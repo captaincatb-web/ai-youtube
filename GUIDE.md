@@ -22,6 +22,7 @@
 7. `python3 say.py 8 번호` → 점수 0.9 미만 문장은 다시(`python3 say.py 14 번호 3,5`) → `python3 tl.py 번호` → `python3 mix.py 번호`
 8. `bash serve.sh; python3 sheet.py 번호` → `w/번호/sheet.jpg`를 **반드시 눈으로 본다**. 겹침·잘림·빈 화면·너무 밝은 물체를 고치고 다시 본다.
 9. `bash render.sh 번호`(3~4분) → `w/번호/final.mp4`
+   - (선택) 첫 장면을 더 역동적으로: `hf/번호/index.html`을 쓰고 `bash hf.sh 번호`(약 40초, 처음엔 HyperFrames를 자동 설치). 본보기는 `hf/26123101`. GSAP 시간표 하나로 첫 장면만 만들고, 시각은 `w/번호/tl.json`의 낱말 시각에 맞춘다. y 948 아래(자막·출처)는 건드리지 않는다. 끝나면 첫 5초를 다시 눈으로 본다. 실패하면 원래 영상 그대로 쓴다.
 10. `bash media.sh 번호` → 공개 주소가 200인지 확인
 11. Metricool `createScheduledPost`로 예약하고, 응답의 status가 PENDING인지 확인한다.
 12. `LOG.md`에 한 줄 추가하고 main에 push한다(`w/`는 올리지 않는다).

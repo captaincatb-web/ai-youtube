@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:Pr;src:url(pr.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0c0e13}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;color:#f6efe1;font-family:Pr,sans-serif;background:radial-gradient(1000px 900px at 850px 260px,rgba(150,118,66,.24),transparent),linear-gradient(#0c0e13,#101217 60%,#090a0d)}
+.abs{position:absolute}.sf{font-family:"Noto Serif CJK KR",serif}
+#kick{left:80px;top:165px;font-size:30px;font-weight:500;color:#e9cf9a}
+#ttl{left:80px;top:205px;font-size:84px;font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+#ttl span{display:inline-block}
+.shape{border:5px solid #8fc0ee;background:rgba(143,192,238,.12);top:360px;height:400px;width:400px}
+#c{left:80px;border-radius:50%;width:387px;height:387px;top:373px}#s{left:510px}
+.t{position:absolute;background:#e0c78f;border-radius:10px}.t i{position:absolute;left:36%;top:30%;width:28%;height:40%;background:#5a4522;border-radius:5px}
+#one{left:560px;top:430px;width:290px;height:290px}#one .t{left:45px;top:0;width:200px;height:200px}#one b{position:absolute;top:222px;width:290px;text-align:center;font-size:40px;font-weight:600;color:#e0c78f}
+.n{top:768px;width:400px;text-align:center;font-size:168px;line-height:1;font-weight:600;white-space:nowrap}
+.n small{display:inline-block;font-size:76px;line-height:1;margin:78px 0 0 8px;vertical-align:top}#n1{left:73px;color:#f08a6a}#n2{left:510px;color:#9ed6a8}
+.hf-number-wheel{display:inline-block;height:1em;overflow:hidden;vertical-align:top;font-variant-numeric:tabular-nums}.hf-number-wheel-digit{display:inline-block;height:1em;overflow:hidden}.hf-number-wheel-strip{display:grid}.hf-number-wheel-strip span{height:1em;line-height:1em}
+#fl{inset:0;background:#e9cf9a;opacity:0}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.9" data-width="1080" data-height="1920">
+<div id="stage" class="abs" style="inset:0">
+<div id="kick" class="abs">웨이퍼는 왜 둥글까</div>
+<div id="ttl" class="abs sf"><span>같은 칩,</span> <span>몇 개</span> <span>들어갈까</span></div>
+<div id="c" class="abs shape"></div><div id="s" class="abs shape"></div>
+<div id="one" class="abs"><div class="t"><i></i></div><b>AI 칩 묶음</b></div>
+<div id="n1" class="abs n"><span class="hf-number-wheel" data-value="4"></span><small>개</small></div>
+<div id="n2" class="abs n"><span class="hf-number-wheel" data-value="9"></span><small>개</small></div>
+</div><div id="fl" class="abs"></div></div>
+<script>
+const add=(p,x,y,z,c)=>{const e=document.createElement('div');e.className='t '+c;e.style.cssText=`left:${x}px;top:${y}px;width:${z}px;height:${z}px`;e.innerHTML='<i></i>';p.appendChild(e)};
+const C=document.getElementById('c'),S=document.getElementById('s');
+for(let i=0;i<4;i++)add(C,188.5-129+(i%2)*129+3,188.5-129+(i>>1)*129+3,123,'a');
+for(let i=0;i<9;i++)add(S,1.5+(i%3)*129+3,1.5+(i/3|0)*129+3,123,'b');
+/* HyperFrames number-wheel */
+document.querySelectorAll('.hf-number-wheel').forEach(el=>{const n=+el.dataset.value+10,f=document.createElement('span'),s=document.createElement('span');f.className='hf-number-wheel-digit';s.className='hf-number-wheel-strip';s.dataset.y=-n;for(let i=0;i<=n;i++){const q=document.createElement('span');q.textContent=i%10;s.appendChild(q)}f.appendChild(s);el.appendChild(f)});
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#one',{scale:.2,opacity:0,rotation:-30},{scale:1,opacity:1,rotation:0,duration:.5,ease:'back.out(1.8)'},.35).to('#one',{y:-16,duration:.45,ease:'sine.inOut',yoyo:true,repeat:1},.85).to('#one',{x:-330,y:40,scale:.35,opacity:0,duration:.32,ease:'power3.in'},1.62)
+.fromTo('#ttl span',{y:70,opacity:0},{y:0,opacity:1,duration:.45,stagger:.08,ease:'power4.out'},.02)
+.fromTo('#c',{scale:.2,opacity:0},{scale:1,opacity:1,duration:.55,ease:'back.out(1.6)'},.15)
+.fromTo('.a',{y:-150,opacity:0,rotation:-25},{y:0,opacity:1,rotation:0,duration:.42,stagger:.13,ease:'bounce.out'},1.75)
+.fromTo('#n1',{scale:.3,opacity:0},{scale:1,opacity:1,duration:.4,ease:'back.out(2)'},2.2)
+.to('#n1 .hf-number-wheel-strip',{y:'-14em',duration:.7,ease:'power3.out'},2.05)
+.fromTo('#s',{x:560,rotation:20,opacity:0},{x:0,rotation:0,opacity:1,duration:.45,ease:'power4.out'},2.75)
+.fromTo('.b',{y:-150,opacity:0,rotation:25},{y:0,opacity:1,rotation:0,duration:.36,stagger:.07,ease:'back.out(1.3)'},3.1)
+.fromTo('#n2',{scale:.3,opacity:0},{scale:1.18,opacity:1,duration:.35,ease:'back.out(2.4)'},3.6)
+.to('#n2 .hf-number-wheel-strip',{y:'-19em',duration:.6,ease:'power3.out'},3.45)
+.fromTo('#fl',{opacity:0},{opacity:.28,duration:.05},3.95).to('#fl',{opacity:0,duration:.3},4)
+.fromTo('#stage',{scale:1},{scale:1.035,duration:.12,ease:'power2.out',transformOrigin:'50% 30%'},3.95).to('#stage',{scale:1,duration:.5,ease:'power2.inOut'},4.1)
+.to('#c,#n1',{opacity:.45,duration:.4},4.1);
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script></body></html>
