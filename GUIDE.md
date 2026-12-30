@@ -14,7 +14,7 @@
 
 ## 순서
 1. `date`로 한국시간을 확인하고 이번 자리를 정한다. 편 번호 = YYMMDD + 01(아침) 또는 02(저녁).
-2. Metricool에서 그 자리에 이미 예약(PENDING)이나 공개(PUBLISHED)가 있는지 본다(blogId 9344668). **있으면 새로 만들지 말고 끝낸다.** 직전 편이 ERROR면 원인을 보고에 적고, 새로 올리거나 지우지 않는다.
+2. `LOG.md`에서 그 자리(날짜·아침/저녁)에 이미 줄이 있는지 본다. **있으면 새로 만들지 말고 끝낸다.** Metricool은 무료 계정이 한 달 4개로 제한돼(2026-12-31) 더는 예약에 쓰지 않는다.
 3. `LOG.md`에서 이미 다룬 주제를 확인하고 겹치지 않게 고른다. 최근 1~3일 소식을 찾는다. 마땅한 소식이 없으면 최근 화제와 이어지는 원리나 유래로 한다.
 4. `cd engine && bash setup.sh`(약 1분)
 5. 대본 `ep/번호.json`을 쓴다. `lines` 8~10문장, `sl`은 장면이 바뀌는 문장 번호(0부터, 첫 값은 0).
@@ -24,7 +24,7 @@
 9. `bash hfb.sh 번호 render`(2~3분) → `w/번호/final.mp4`
    - HyperFrames 설치나 렌더가 실패하면 예비 방식으로 만든다: 장면을 `ep/번호.js`로 쓰고 `bash serve.sh; python3 sheet.py 번호` → `bash render.sh 번호`(본보기 `ep/26122902.js`, `ep/95.js`). 이때는 알림에 "예비 디자인"이라고 적는다.
 10. `bash media.sh 번호` → 공개 주소가 200인지 확인
-11. Metricool `createScheduledPost`로 예약하고, 응답의 status가 PENDING인지 확인한다.
+11. 아래 '유튜브 예약'대로 올리고 예약한다.
 12. `LOG.md`에 한 줄 추가하고 main에 push한다(`w/`는 올리지 않는다).
 13. 영상 파일을 보내고 알린다(아래 형식).
 
@@ -70,15 +70,18 @@
 - 본보기 파일과 같은 이름의 `const`는 kit.js·zk.js·base.js와 부딪칠 수 있다(cm, P, L, S, W, H, C, G, A, B, R, V, chip, pad 등). 본보기 95처럼 이미 쓰인 이름만 피하면 된다.
 - 비유나 상상 그림은 `note('이해를 돕는 그림')`으로 밝힌다. 수치는 `note('자료: …')`.
 
-## Metricool 예약 값
-- `createScheduledPost`: blogId 9344668, date와 publicationDate는 그 자리 시각, timezone `Asia/Seoul`
-- info(JSON): `{"autoPublish":true,"draft":false,"publicationDate":{"dateTime":"2026-12-29T18:10:00","timezone":"Asia/Seoul"},"providers":[{"network":"youtube"}],"media":["공개 주소"],"text":"설명","shortener":false,"youtubeData":{"title":"제목 #shorts","type":"short","privacy":"public","category":"SCIENCE_TECHNOLOGY","madeForKids":false,"isAiGeneratedContent":true}}`
+## 유튜브 예약 (무료, Zapier의 YouTube 연결)
+1. `youtube_upload_video`: video=공개 주소, title, description, category_id=28, privacy_status=**private**, made_for_kids=false, default_language=ko, default_audio_language=ko → 영상 ID를 받는다. 채널이 "반도체 AI"인지 본다.
+2. `youtube_make_api_mutating_request`: PUT `https://www.googleapis.com/youtube/v3/videos`, querystring `{"part":"status"}`, body `{"id":"영상ID","status":{"privacyStatus":"private","publishAt":"공개 시각(UTC, 예: 2026-12-31T09:10:00Z = 18:10 KST)","containsSyntheticMedia":true,"selfDeclaredMadeForKids":false,"embeddable":true,"publicStatsViewable":true,"license":"youtube"}}` → 응답의 publishAt이 맞는지 본다. 그 시각에 유튜브가 스스로 공개한다.
+- 올리기는 한 편에 한 번만. 실패하거나 응답이 없으면 다시 올리기 전에 업로드 목록에 이미 있는지 확인한다(중복 방지).
+- **비용 한도:** 2027-01-06부터 호출 한 번에 Zapier 사용량 1이 들고, 01-11 체험이 끝나면 무료는 월 100이다. 응답의 billingTasksUsed를 보고, 한도에 걸리면 결제하지 말고 영상 파일을 보내 직접 올려 달라고 알린다. 조회는 꼭 필요할 때만 한다.
+- 취소 요청을 받으면 같은 PUT에서 publishAt을 빼고 private으로 둔다(지우지 않는다).
 - 설명 틀: 두세 줄 요약 → 빈 줄 → `자료: 출처 이름들` → 그림 안내(있을 때) → `합성 음성으로 제작했습니다.` → 해시태그 4개
-- Metricool은 예약할 때 영상을 복사해 가므로 그 뒤에 주소가 바뀌어도 된다.
+- 유튜브에 올린 뒤에는 공개 주소가 바뀌어도 된다.
 
 ## 알림 형식 (짧게)
 1. "오늘 저녁 6시 10분에 공개됩니다: 제목"
 2. 영상 파일(SendUserFile)
 3. 제목과 설명을 각각 복사하기 쉬운 코드 상자로
 4. 근거 출처, 음성 점수가 낮은 문장의 시각(소리는 직접 들을 수 없다고 밝힘)
-5. "멈추려면 공개 전에 '취소'라고 답해 주세요. Metricool 예약 화면에서 지워도 됩니다."
+5. "멈추려면 공개 전에 '취소'라고 답해 주세요. 유튜브 스튜디오에서 예약을 꺼도 됩니다."
