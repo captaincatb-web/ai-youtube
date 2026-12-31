@@ -21,3 +21,4 @@ tile=lambda x,y,s,cls='':f'<div class="tile {cls}" style="left:{x}px;top:{y}px;w
 board=lambda x,y,s,cls='',inner='':f'<div class="board {cls}" style="left:{x-s//2}px;top:{y-s//2}px;width:{s}px;height:{s}px"><div class="iris fx"></div><div class="gloss fx"></div>{inner}</div>'  # 네모 판
 CHIP='<div class="chip" style="left:140px;top:705px"><i class="fx"></i><b>CHIP</b></div>'
 POT=lambda y:f'<div class="pot" style="top:{y}px"><div class="cav fx"><div class="melt"></div></div></div>'  # 도가니
+side=lambda t,y=212,z=92,cls='sd',c='gold':f'<div class="side {c} {cls}" style="top:{y}px;font-size:{z}px">{t}</div>'  # 블렌더 장면의 왼쪽 제목(가운데 물체를 가리지 않게 폭 400 안쪽)

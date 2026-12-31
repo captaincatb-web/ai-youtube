@@ -1,0 +1,25 @@
+# 블렌더 + B 디자인 본보기: 감광액 바르기 (첫 장면과 회전 장면은 bl/spin.py)
+from kit import *
+HEAD='감광액 바르기'
+KEYS=['감광액이에요','얇게','자국이','고른','말라','고르게']
+_m=[(60,110),(230,70),(360,140),(560,60),(680,60)]
+_dark=[(0,60),(170,60),(300,60),(500,60),(620,60),(740,60)]
+_x=[840*i/60 for i in range(61)]
+_f=lambda x:78+16*math.sin(x*.045)+11*math.sin(x*.021+1)+8*math.sin(x*.11)
+_w='M0,130 '+' '.join(f'L{x:.0f},{130-_f(x):.0f}' for x in _x)+' L840,130 Z'
+_b=' '.join(f'{"M" if i==0 else "L"}{(70+118+34*math.sin(a*5+1)+24*math.sin(a*8+2))*math.cos(a):.0f},{(70+118+34*math.sin(a*5+1)+24*math.sin(a*8+2))*math.sin(a):.0f}' for i in range(121) for a in [i/120*2*math.pi])+' Z'
+_cr=''.join(f'<path class="ck" d="M{18*math.cos(a):.0f},{18*math.sin(a):.0f} L{70*math.cos(a+.18):.0f},{70*math.sin(a+.18):.0f} L{105*math.cos(a-.08):.0f},{105*math.sin(a-.08):.0f} L{140*math.cos(a+.1):.0f},{140*math.sin(a+.1):.0f}"/>' for a in [i*.7+.3 for i in range(9)])
+S=[
+{'bl':'pour','h':side('95%는<br>버려진다',cls='a1')+side('감광액',cls='a2')+side('빛을 받으면<br>성질이 변하는 약품',y=330,z=38,cls='a3',c='white')+note('이해를 돕는 3D 그림 · 일반적인 회전 도포 기준'),
+ 'j':"pop('.a1',wA(0,'95%')-.05);hide('.a1',cS(1)-.25);pop('.a2',wA(1,'감광액')-.1);show('.a3',wA(1,'감광액')+.15);"},
+{'h':ttl('사진 찍듯, <em>빛으로</em> 그린다')+'<svg class="dg" style="top:318px;left:80px;width:780px" viewBox="0 0 840 540">'+''.join(f'<rect class="bm" x="{x}" y="78" width="{w}" height="312" fill="#8fc7ff" opacity=".4"/>' for x,w in _m)+''.join(f'<rect class="mk0" x="{x}" y="50" width="{w if x<740 else 100}" height="30" rx="5" fill="#5a75a6"/>' for x,w in _dark)+'<rect class="rs" x="0" y="390" width="840" height="34" fill="#ff9d2e"/>'+''.join(f'<rect class="lt" x="{x}" y="390" width="{w}" height="34" fill="#fff3b8"/>' for x,w in _m)+'<rect x="0" y="424" width="840" height="96" rx="8" fill="#33507f" stroke="#dce9ff" stroke-width="3"/><text x="420" y="486" text-anchor="middle" fill="#f4f8ff">웨이퍼</text><text x="0" y="34" fill="#c5d5f0">회로 무늬 판</text><text class="tl" x="430" y="250" text-anchor="middle" fill="#fff">빛</text></svg>'+pill('감광액은 얇게',470,862,'g1','gold')+note('이해를 돕는 단면 그림 · 두께는 과장'),
+ 'j':"tl.fromTo(q('.mk0'),{y:-60,opacity:0},{y:0,opacity:1,duration:.4,stagger:.04,ease:'power3.out'},s+.1);tl.fromTo(q('.bm'),{scaleY:0},{scaleY:1,duration:.5,ease:'power2.in',stagger:.05},wA(2,'사진처럼')-.1);show('.tl',wA(2,'사진처럼')+.4);tl.fromTo(q('.lt'),{opacity:0},{opacity:1,duration:.3,stagger:.05},wA(2,'사진처럼')+.4);pop('.g1',wA(2,'얇게')-.05);"},
+{'h':ttl('붓으로 바르면 <em>자국</em>')+f'<svg class="dg" style="top:368px" viewBox="0 0 840 460"><defs><clipPath id="wp"><rect class="cp" x="0" y="0" width="840" height="400"/></clipPath></defs><g clip-path="url(#wp)"><path d="{_w}" transform="translate(0,190)" fill="#ff9d2e"/></g><path class="av" d="M0,250 H840" stroke="#fff" stroke-width="4" stroke-dasharray="16 12"/><rect x="0" y="320" width="840" height="100" rx="8" fill="#33507f" stroke="#dce9ff" stroke-width="3"/><text x="420" y="386" text-anchor="middle" fill="#f4f8ff">웨이퍼</text><g class="br"><g transform="translate(0,240) rotate(20)"><rect x="-16" y="-250" width="32" height="150" rx="8" fill="#a8703f"/><rect x="-30" y="-104" width="60" height="34" fill="#dce9ff"/><path d="M-30,-70 H30 L14,6 H-22 Z" fill="#e8d6a8"/></g></g></svg>'+pill('두께가 제각각',470,862,'g1','red')+note('이해를 돕는 단면 그림 · 두께는 과장'),
+ 'j':"const b=wA(3,'붓으로')-.1;tl.fromTo(q('.cp'),{scaleX:0},{scaleX:1,duration:1.1,ease:'sine.inOut'},b);tl.fromTo(q('.br'),{x:40},{x:730,duration:1.1,ease:'sine.inOut'},b);tl.to(q('.br'),{opacity:0,duration:.15},b+1.05);tl.fromTo(q('.av'),{opacity:0},{opacity:1,duration:.3},wA(3,'자국이')-.05);pop('.g1',wA(3,'자국이')+.05);"},
+{'bl':'spin','h':side('1분에 수천 번',y=196,z=84,cls='a1')+side('얇고 고르게',y=196,z=84,cls='a2',c='teal')+side('200mm 웨이퍼에서 두께 차이 1% 안팎',y=302,z=34,cls='a3',c='white')+note('이해를 돕는 3D 그림 · 실제보다 느리게'),
+ 'j':"pop('.a1',wA(4,'1분에')-.05);hide('.a1',wA(5,'얇고')-.35);pop('.a2',wA(5,'얇고')-.1);show('.a3',wA(5,'고른'));"},
+{'h':ttl('아깝다고 <em>적게</em> 부으면')+waf(470,555,245,0,'w')+f'<svg class="dg bl" style="left:225px;top:310px;width:490px" viewBox="-265 -265 530 530"><path class="bd" d="{_b}" fill="#ff9d2e"/>{_cr}</svg>'+pill('퍼지기 전에 말라 빈 곳이 남는다',470,862,'g1','red')+note('이해를 돕는 그림'),
+ 'j':"tl.fromTo(q('.w'),{scale:.8,opacity:0},{scale:1,opacity:1,duration:.4,ease:'power3.out'},s);tl.fromTo(q('.iris'),{rotation:0},{rotation:60,duration:e-s,ease:'none'},s);tl.fromTo(q('.bl'),{scale:.25,rotation:-40},{scale:1,rotation:0,duration:1.5,ease:'power2.out'},wA(6,'부으면')-.2);tl.to(q('.bd'),{fill:'#9a5a22',duration:.5},wA(6,'말라')-.2);tl.fromTo(q('.ck'),{opacity:0},{opacity:1,duration:.3,stagger:.03},wA(6,'말라')-.05);pop('.g1',wA(6,'말라'));"},
+{'bl':'spin:rev','h':side('버린 만큼 <span style="color:#ffc94a">고르게</span>',y=196,z=84,cls='a1',c='white')+note('자료: Nanomanufacturing(2024), 미국 특허 5885661, Elveflow'),
+ 'j':"pop('.a1',cS(7)-.05);"}]
+CSS='''.dg{position:absolute;left:50px;width:840px;overflow:visible}.dg text{font-size:40px;font-weight:700}.bm{transform-box:fill-box;transform-origin:50% 0}.cp{transform-origin:0 0}.ck{fill:none;stroke:#2a1505;stroke-width:5;stroke-linecap:round}'''

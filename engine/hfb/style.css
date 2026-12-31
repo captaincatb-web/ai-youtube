@@ -44,3 +44,8 @@
 .tile{position:absolute;border-radius:16px;background:linear-gradient(145deg,#ffe08a,#ff9d2e);border:3px solid #fff0bf;box-shadow:0 10px 20px #0007}.tile i{position:absolute;inset:32%;border-radius:8px;background:#5a3a08}
 .board{position:absolute;overflow:hidden;border:5px solid #dce9ff;border-radius:22px;box-shadow:0 24px 50px #0009,0 0 60px #4f8cff55}.board .iris{position:absolute;inset:-25%;background:conic-gradient(from 40deg,#2b4d86,#6f8fd0,#a58fe0,#5fb8d8,#2f5a94,#7fd0c8,#6a86cc,#2b4d86)}
 .tilt{position:absolute;transform-style:preserve-3d}.legend{position:absolute;display:flex;align-items:center;gap:14px;font-size:38px;font-weight:700}.legend i{width:34px;height:34px;border-radius:8px}
+
+/* 블렌더 실사풍 장면 */
+.bv{position:absolute;left:0;top:0;width:1080px;height:1150px;object-fit:cover}
+.bvs{position:absolute;inset:0;background:radial-gradient(520px 420px at 200px 290px,#04070dcc,#04070d00),linear-gradient(#04070d00 860px,#04070de6 960px,#04070d 1150px)}
+.side{position:absolute;left:60px;font-weight:900;line-height:1.15;white-space:nowrap;color:#fff;text-shadow:0 6px 22px #000c}.side.gold{color:#ffc94a}.side.teal{color:#2ee6c8}

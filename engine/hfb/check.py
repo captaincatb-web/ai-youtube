@@ -13,7 +13,7 @@ with sync_playwright() as p:
      if(a>.05&&r.width&&r.height&&(r.left-m<48||r.right+m>892||r.top-m<116||r.bottom+m>1235))o[(c.id||'자막')+' '+(e.className||e.tagName)]=[+t.toFixed(2),Math.round(r.left),Math.round(r.right),Math.round(r.top),Math.round(r.bottom)]})})}return o}''')
     print('안전 영역 밖',len(bad),bad);os.makedirs(f'w/{e}/hs',exist_ok=True)
     for i,t in enumerate(ts):
-        g.evaluate("t=>{document.querySelectorAll('.clip').forEach(e=>{const s=+e.dataset.start;e.style.visibility=t>=s&&t<s+ +e.dataset.duration?'visible':'hidden'});window.__timelines.root.seek(t)}",t);g.screenshot(path=f'w/{e}/hs/{i:02d}.png')
+        g.evaluate("t=>{document.querySelectorAll('.clip').forEach(e=>{const s=+e.dataset.start;e.style.visibility=t>=s&&t<s+ +e.dataset.duration?'visible':'hidden'});window.__timelines.root.seek(t);return Promise.all([...document.querySelectorAll('video')].map(v=>new Promise(r=>{const s=+v.dataset.start,on=t>=s&&t<s+ +v.dataset.duration;v.style.visibility=on?'visible':'hidden';if(!on)return r();v.onseeked=()=>r();setTimeout(r,3000);v.currentTime=t-s+.001})))}",t);g.wait_for_timeout(60);g.screenshot(path=f'w/{e}/hs/{i:02d}.png')
 r=-(-len(ts)//6);o=Image.new('RGB',(6*336,r*592),'white')
 for i in range(len(ts)):
     a=Image.open(f'w/{e}/hs/{i:02d}.png').convert('RGB');d=ImageDraw.Draw(a,'RGBA')
