@@ -4,5 +4,6 @@ let TL;const EPN=location.hash.slice(1);
 const init=async()=>{TL=await(await fetch('w/'+EPN+'/tl.json')).json();const a=await Promise.all(['kit.js','zk.js','base.js','ep/'+EPN+'.js','post9.js'].map(u=>fetch(u).then(x=>x.text())));
 const all=[...new Set((a.slice(2).join('')+JSON.stringify(TL)).split(''))].join('');await Promise.all(['300','400','500'].map(w=>document.fonts.load(w+' 60px "Noto Serif KR"',all)).concat(['400','500','600','700'].map(w=>document.fonts.load(w+' 40px Pr',all))));
 a[0]=a[0].replace('let OY=250','let OX=0,OY=250').replace('cam.setViewOffset(W,H,0,OY,W,H)','cam.setViewOffset(W,H,OX,OY,W,H)').replace('mapSize.set(2048,2048)','mapSize.set(1024,1024)');
+window.BLF={};try{const l=await fetch('w/'+EPN+'/bl/list.json');if(l.ok)for(const[k,n]of Object.entries(await l.json()))BLF[k]=await Promise.all([...Array(n)].map(async(_,i)=>{const m=new Image();m.src=`w/${EPN}/bl/${k}/${String(i).padStart(4,'0')}.jpg`;await m.decode();return m}))}catch(e){throw Error('blender frames: '+e)}
 const s=document.createElement('script');s.textContent='{'+a.join('\n')+'\nwindow.F=FR}';document.body.append(s);if(!window.F)throw Error('scene script failed');return TL.end};
 </script>
